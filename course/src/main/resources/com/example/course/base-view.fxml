@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.VBox?>
+
+<?import javafx.scene.text.Text?>
+<?import javafx.scene.shape.Path?>
+<VBox alignment="CENTER" spacing="20.0" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.example.course.MainController">
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
+    </padding>
+
+    <TabPane fx:id="tabs" tabMinWidth="50">
+        <Tab fx:id="lab1" closable="false" text="laba 1">
+            <VBox spacing="10" alignment="CENTER">
+                <Label text="Выберите способ перемещения:"/>
+                <ComboBox fx:id="movementChoice"/>
+                <Label text="Откуда:"/>
+                <TextField fx:id="fromField" promptText="Введите начальную точку"/>
+                <Label text="Куда:"/>
+                <TextField fx:id="toField" promptText="Введите конечную точку"/>
+
+                <Button text="Старт" fx:id="calculateBtn" onAction="#onClickLab1Btn"/>
+
+                <Label text="Результат:"/>
+                <TextArea fx:id="result_lab1" editable="false" prefRowCount="4"/>
+            </VBox>
+        </Tab>
+
+        <Tab fx:id="lab2" closable="false" text="laba 2">
+            <VBox alignment="CENTER" spacing="10">
+                <Label text="Lab 2"/>
+                <TextField fx:id="processorNameField" promptText="Введите имя процессора"/>
+                <TextArea fx:id="lab2ResultArea" editable="false"/>
+                <Button text="Старт" fx:id="calculateBtn2" onAction="#onExecuteLab2Click"/>
+            </VBox>
+        </Tab>
+
+        <Tab fx:id="lab3" closable="false" text="laba 3">
+            <VBox alignment="CENTER" spacing="10">
+                <Label text="Lab 3"/>
+                <TextArea fx:id="textAreaSource" promptText="Введите текст для перевода"/>
+                <VBox alignment="BASELINE_CENTER" spacing="10">
+                    <Label fx:id="pathToDictLabel"/>
+                    <Button fx:id="selectPathBtn" text="Выбрать путь" onAction="#onClickSelectFile"/>
+                </VBox>
+                <Button fx:id="calculateBtn3" text="Перевести" onAction="#onClickLab3Btn"/>
+                <TextArea fx:id="lab3ResultArea" editable="false"/>
+            </VBox>
+        </Tab>
+
+        <Tab fx:id="lab4" closable="false" text="laba 4">
+            <VBox alignment="CENTER" spacing="10">
+                    <Label text="Lab 4 - Stream API"/>
+                    <Button fx:id="calculateBtn4" text="Выполнить" onAction="#onExecuteLab4Click"/>
+                    <TextArea fx:id="lab4ResultArea" editable="false" prefRowCount="15" wrapText="true"/>
+            </VBox>
+        </Tab>
+    </TabPane>
+</VBox>
